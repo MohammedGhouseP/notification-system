@@ -1,0 +1,26 @@
+<div class="page">
+  <header class="page-header">
+    <h1>Notification System</h1>
+    <p class="subtitle">Configure rules, trigger events, and see the notifications they generate.</p>
+  </header>
+
+  <main class="page-grid">
+    <section class="column">
+      <div class="card">
+        <app-rule-form [ruleToEdit]="editingRule()" (cancelled)="onFormDone()"></app-rule-form>
+      </div>
+      <div class="card">
+        <app-rule-list (edit)="onEditRule($event)"></app-rule-list>
+      </div>
+    </section>
+
+    <section class="column">
+      <div class="card">
+        <app-event-trigger></app-event-trigger>
+      </div>
+      <div class="card">
+        <app-notification-list></app-notification-list>
+      </div>
+    </section>
+  </main>
+</div>

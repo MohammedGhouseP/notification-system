@@ -1,0 +1,55 @@
+<div class="rule-list">
+  <h2>Notification rules</h2>
+
+  @if (ruleService.loading()) {
+    <p class="muted">Loading rules...</p>
+  }
+
+  @if (ruleService.error()) {
+    <p class="error">{{ ruleService.error() }}</p>
+  }
+
+  @if (!ruleService.loading() && ruleService.rules().length === 0) {
+    <p class="muted">No rules yet. Create one using the form.</p>
+  }
+
+  @if (ruleService.rules().length > 0) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Condition</th>
+            <th>Recipient</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (rule of ruleService.rules(); track rule.id) {
+            <tr [class.disabled-row]="!rule.enabled">
+              <td>
+                <div class="rule-name">{{ rule.name }}</div>
+                <div class="rule-message">{{ rule.message }}</div>
+              </td>
+              <td><code>{{ conditionLabel(rule) }}</code></td>
+              <td>{{ rule.recipient }}</td>
+              <td>
+                <span class="badge" [class.badge-on]="rule.enabled" [class.badge-off]="!rule.enabled">
+                  {{ rule.enabled ? 'Enabled' : 'Disabled' }}
+                </span>
+              </td>
+              <td class="actions">
+                <button type="button" class="btn btn-ghost btn-sm" (click)="onToggle(rule)">
+                  {{ rule.enabled ? 'Disable' : 'Enable' }}
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" (click)="onEdit(rule)">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" (click)="onDelete(rule)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

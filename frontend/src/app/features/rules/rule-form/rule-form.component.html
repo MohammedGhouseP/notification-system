@@ -1,0 +1,67 @@
+<form class="rule-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2>{{ ruleToEdit ? 'Edit rule' : 'Create a notification rule' }}</h2>
+
+  <div class="field">
+    <label for="name">Rule name</label>
+    <input id="name" type="text" formControlName="name" placeholder="e.g. Low Inventory Alert" />
+    @if (f.name.touched && f.name.invalid) {
+      <p class="error">Rule name is required (min 3 characters).</p>
+    }
+  </div>
+
+  <div class="condition-row">
+    <div class="field">
+      <label for="field">Field</label>
+      <input id="field" type="text" formControlName="field" placeholder="e.g. inventory" />
+      @if (f.field.touched && f.field.invalid) {
+        <p class="error">Field is required.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="operator">Condition</label>
+      <select id="operator" formControlName="operator">
+        @for (option of operatorOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="threshold">Threshold</label>
+      <input id="threshold" type="number" formControlName="threshold" placeholder="e.g. 100" />
+      @if (f.threshold.touched && f.threshold.invalid) {
+        <p class="error">A threshold value is required.</p>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="recipient">Recipient email</label>
+    <input id="recipient" type="email" formControlName="recipient" placeholder="operations@company.com" />
+    @if (f.recipient.touched && f.recipient.invalid) {
+      <p class="error">A valid email address is required.</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="message">Notification message</label>
+    <textarea id="message" formControlName="message" rows="2" placeholder="Inventory is running low."></textarea>
+    @if (f.message.touched && f.message.invalid) {
+      <p class="error">Message is required (min 3 characters).</p>
+    }
+  </div>
+
+  @if (submitError) {
+    <p class="error submit-error">{{ submitError }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : ruleToEdit ? 'Save changes' : 'Create rule' }}
+    </button>
+    @if (ruleToEdit) {
+      <button type="button" class="btn btn-ghost" (click)="onCancel()">Cancel</button>
+    }
+  </div>
+</form>

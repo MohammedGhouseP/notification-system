@@ -1,0 +1,42 @@
+<form class="event-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2>Trigger a sample event</h2>
+  <p class="muted">Simulate an event and see which rules fire.</p>
+
+  <div class="event-row">
+    <div class="field">
+      <label for="event-field">Field</label>
+      <input id="event-field" type="text" formControlName="field" placeholder="e.g. inventory" />
+      @if (f.field.touched && f.field.invalid) {
+        <p class="error">Field is required.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="event-value">Value</label>
+      <input id="event-value" type="number" formControlName="value" placeholder="e.g. 75" />
+      @if (f.value.touched && f.value.invalid) {
+        <p class="error">A numeric value is required.</p>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="eventService.submitting()">
+      {{ eventService.submitting() ? 'Checking...' : 'Trigger event' }}
+    </button>
+  </div>
+
+  @if (eventService.error()) {
+    <p class="error">{{ eventService.error() }}</p>
+  }
+
+  @if (eventService.lastResult(); as result) {
+    <div class="result" [class.result-hit]="result.matchedRules > 0">
+      @if (result.matchedRules > 0) {
+        <strong>{{ result.matchedRules }}</strong> rule(s) matched for
+        <code>{{ result.event.field }} = {{ result.event.value }}</code> -
+        {{ result.notifications.length }} notification(s) generated.
+      } @else {
+        No rules matched for <code>{{ result.event.field }} = {{ result.event.value }}</code>.
+      }
+    </div>
+  }
+</form>

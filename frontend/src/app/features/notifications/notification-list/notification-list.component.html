@@ -1,0 +1,36 @@
+<div class="notification-list">
+  <div class="header-row">
+    <h2>Notifications</h2>
+    @if (notificationService.notifications().length > 0) {
+      <button type="button" class="btn btn-ghost btn-sm" (click)="onClearAll()">Clear all</button>
+    }
+  </div>
+
+  @if (notificationService.loading()) {
+    <p class="muted">Loading notifications...</p>
+  }
+
+  @if (notificationService.error()) {
+    <p class="error">{{ notificationService.error() }}</p>
+  }
+
+  @if (!notificationService.loading() && notificationService.notifications().length === 0) {
+    <p class="muted">No notifications yet. Trigger an event that matches a rule to see one here.</p>
+  }
+
+  <ul class="feed">
+    @for (n of notificationService.notifications(); track n.id) {
+      <li class="notification-card">
+        <div class="notification-top">
+          <span class="rule-name">{{ n.ruleName }}</span>
+          <time>{{ n.triggeredAt | date: 'medium' }}</time>
+        </div>
+        <p class="notification-message">{{ n.message }}</p>
+        <div class="notification-meta">
+          <span>To: {{ n.recipient }}</span>
+          <span>Event: <code>{{ n.eventField }} = {{ n.eventValue }}</code></span>
+        </div>
+      </li>
+    }
+  </ul>
+</div>
